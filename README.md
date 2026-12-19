@@ -1,10 +1,12 @@
-# Formula One
+# Gridline
 
 An ad-free Formula 1 companion app built with Kotlin Multiplatform and Compose Multiplatform (Android + iOS).
-Foundation slice: season calendar (next race highlighted), race results, driver and constructor standings, from [Jolpica-F1](https://github.com/jolpica/jolpica-f1).
+Features: a "Next up" card with the next session (practice, qualifying, sprint, race) in your local time and a live countdown, the weekend schedule, race results, driver and constructor standings, and **spoiler-safe mode** (on by default: results and standings stay hidden until you tap to reveal; toggle under About & settings). Data from [Jolpica-F1](https://github.com/jolpica/jolpica-f1).
 Unofficial; not affiliated with Formula 1, the FIA or FOM. No F1 logos, images or branding are used.
 
-Screenshots (Android emulator): [calendar](docs/screenshots/android-calendar.png), [results](docs/screenshots/android-race-results.png), [standings](docs/screenshots/android-standings.png), [error state](docs/screenshots/android-error-state.png).
+**Status:** free, ad-free, non-commercial (the data sources are CC BY-NC-SA; see `docs/DATA_SOURCES.md` before adding anything paid). "Gridline" is a neutral working name chosen to avoid F1 trademarks; it has not been checked for conflicts in the app stores.
+
+Screenshots: Android emulator (earlier build):  [calendar](docs/screenshots/android-calendar.png), [results](docs/screenshots/android-race-results.png), [standings](docs/screenshots/android-standings.png), [error state](docs/screenshots/android-error-state.png). Desktop renders from UI tests (fixture data): [next up + schedule](docs/screenshots/desktop-render-next-up-and-schedule.png), [spoiler cover](docs/screenshots/desktop-render-spoiler-cover.png).
 
 ## Layout
 
@@ -34,5 +36,7 @@ Screenshots (Android emulator): [calendar](docs/screenshots/android-calendar.png
 iOS (macOS only): `brew install xcodegen && cd iosApp && xcodegen generate && open iosApp.xcodeproj`.
 
 Requires JDK 17 and the Android SDK (compileSdk 37.2).
+
+User pain-point research on the official app and the roadmap derived from it: [docs/MARKET_RESEARCH.md](docs/MARKET_RESEARCH.md).
 
 See [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) for API verification, limits, licensing and the live-timing feasibility note.

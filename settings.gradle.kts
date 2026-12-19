@@ -25,7 +25,7 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "formula-one"
+rootProject.name = "gridline"
 
 include(":shared")
 include(":composeApp")

@@ -2,7 +2,7 @@
 # (kept out of git so there is no hand-maintained .pbxproj to drift).
 name: iosApp
 options:
-  bundleIdPrefix: app.formulaone
+  bundleIdPrefix: app.gridline
   deploymentTarget:
     iOS: "16.0"
   createIntermediateGroups: true
@@ -20,14 +20,14 @@ targets:
     info:
       path: iosApp/Info.plist
       properties:
-        CFBundleDisplayName: Formula One
+        CFBundleDisplayName: Gridline
         UILaunchScreen: {}
         CADisableMinimumFrameDurationOnPhone: true
         UISupportedInterfaceOrientations:
           - UIInterfaceOrientationPortrait
     settings:
       base:
-        PRODUCT_BUNDLE_IDENTIFIER: app.formulaone.iosApp
+        PRODUCT_BUNDLE_IDENTIFIER: app.gridline.iosApp
         GENERATE_INFOPLIST_FILE: NO
         FRAMEWORK_SEARCH_PATHS:
           - "$(inherited)"

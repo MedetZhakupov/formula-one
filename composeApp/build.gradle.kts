@@ -8,7 +8,7 @@ plugins {
 
 kotlin {
     androidLibrary {
-        namespace = "app.formulaone.ui"
+        namespace = "app.gridline.ui"
         compileSdk { version = release(37) { minorApiLevel = 2 } }
         minSdk = 26
         withHostTest { }
@@ -38,6 +38,11 @@ kotlin {
             implementation(compose.desktop.currentOs)
             implementation(libs.kotlinx.coroutines.swing)
         }
+        getByName("desktopTest").dependencies {
+            @OptIn(org.jetbrains.compose.ExperimentalComposeLibrary::class)
+            implementation(compose.uiTest)
+            implementation(compose.desktop.currentOs)
+        }
         commonTest.dependencies {
             implementation(libs.kotlin.test)
             implementation(libs.kotlinx.coroutines.test)
@@ -47,6 +52,6 @@ kotlin {
 
 compose.desktop {
     application {
-        mainClass = "app.formulaone.ui.MainKt"
+        mainClass = "app.gridline.ui.MainKt"
     }
 }

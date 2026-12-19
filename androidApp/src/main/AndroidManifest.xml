@@ -5,11 +5,11 @@
     <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 
     <application
-        android:name=".FormulaOneApplication"
+        android:name=".GridlineApplication"
         android:allowBackup="false"
-        android:label="Formula One"
+        android:label="Gridline"
         android:supportsRtl="true"
-        android:theme="@style/Theme.FormulaOne">
+        android:theme="@style/Theme.Gridline">
         <activity
             android:name=".MainActivity"
             android:exported="true">
