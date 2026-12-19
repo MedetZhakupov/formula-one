@@ -102,7 +102,7 @@ class JolpicaF1RepositoryTest {
         backend.handler = { req ->
             json(if ("driverstandings" in req.url.encodedPath) Fixtures.driverStandings else Fixtures.constructorStandings)
         }
-        assertEquals("norris", repo.driverStandings().value.first().driver.id)
-        assertEquals("mclaren", repo.constructorStandings().value.first().constructor.id)
+        assertEquals("norris", repo.driverStandings().value.rows.first().driver.id)
+        assertEquals("mclaren", repo.constructorStandings().value.rows.first().constructor.id)
     }
 }

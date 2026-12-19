@@ -55,8 +55,8 @@ Standings, race dates and results, the schedule, news, "easy and simple to navig
 ## Suggested roadmap from these gaps
 | # | Feature | Pain addressed | Data needed | Effort |
 |---|---|---|---|---|
-| 1 | Session times (FP/quali/sprint/race) in local time + countdown on the home screen, 12/24 h follows system | 2 | Jolpica calendar (already fetched, parse more fields) | Small |
-| 2 | Spoiler-safe mode: results/standings behind a reveal, default on | 1 | None | Small to medium |
+| 1 | **Done.** Session times (FP/quali/sprint/race) in local time + countdown on the home screen, 12/24 h follows system | 2 | Jolpica calendar (already fetched, parse more fields) | Small |
+| 2 | **Done (in-app part).** Spoiler-safe mode: results/standings behind a reveal, default on | 1 | None | Small to medium |
 | 3 | Widgets (iOS) / app widget (Android) with next session | 2, 9 | Calendar | Medium (platform code) |
 | 4 | Local notifications: "session starts in 15 min" and "results available" with no names | 1, 2 | Calendar (schedule locally, no server) | Medium |
 | 5 | Dynamic Type, landscape, small-screen QA | 8 | None | Small |

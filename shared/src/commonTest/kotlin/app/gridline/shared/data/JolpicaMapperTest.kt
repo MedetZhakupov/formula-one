@@ -7,6 +7,7 @@ import app.gridline.shared.data.remote.toCalendar
 import app.gridline.shared.data.remote.toConstructorStandings
 import app.gridline.shared.data.remote.toDriverStandings
 import app.gridline.shared.data.remote.toRaceWithResults
+import app.gridline.shared.domain.SessionType
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertNotNull
@@ -24,6 +25,26 @@ class JolpicaMapperTest {
         assertEquals("Australian Grand Prix", first.name)
         assertEquals("Melbourne", first.circuit.locality)
         assertEquals(Instant.parse("2026-03-08T04:00:00Z"), first.startUtc)
+    }
+
+    @Test
+    fun sprintWeekendSessionsAreMappedInChronologicalOrder() {
+        val race = parse(Fixtures.calendar).toCalendar().last()
+        assertEquals(
+            listOf(
+                SessionType.FirstPractice to "2026-03-13T03:30:00Z",
+                SessionType.SprintQualifying to "2026-03-13T07:30:00Z",
+                SessionType.Sprint to "2026-03-14T03:00:00Z",
+                SessionType.Qualifying to "2026-03-14T07:00:00Z",
+                SessionType.Race to "2026-03-15T07:00:00Z",
+            ),
+            race.sessions.map { it.type to it.startUtc.toString() },
+        )
+    }
+
+    @Test
+    fun raceWithoutTimeHasNoSessions() {
+        assertEquals(emptyList(), parse(Fixtures.calendarNoTime).toCalendar().single().sessions)
     }
 
     @Test
@@ -71,7 +92,10 @@ class JolpicaMapperTest {
 
     @Test
     fun driverStandingsSortedWithDecimalPoints() {
-        val standings = parse(Fixtures.driverStandings).toDriverStandings()
+        val table = parse(Fixtures.driverStandings).toDriverStandings()
+        assertEquals("2025", table.season)
+        assertEquals(24, table.round)
+        val standings = table.rows
         assertEquals(listOf("norris", "max_verstappen"), standings.map { it.driver.id })
         assertEquals(421.5, standings[1].points)
         assertEquals("McLaren", standings[0].constructors.single().name)
@@ -80,7 +104,7 @@ class JolpicaMapperTest {
 
     @Test
     fun constructorStandingsMapped() {
-        val s = parse(Fixtures.constructorStandings).toConstructorStandings().single()
+        val s = parse(Fixtures.constructorStandings).toConstructorStandings().rows.single()
         assertEquals(1, s.position)
         assertEquals(833.0, s.points)
         assertEquals("mclaren", s.constructor.id)
@@ -88,6 +112,8 @@ class JolpicaMapperTest {
 
     @Test
     fun emptyStandingsTableGivesEmptyList() {
-        assertEquals(emptyList(), parse(Fixtures.emptyRace).toDriverStandings())
+        val empty = parse(Fixtures.emptyRace).toDriverStandings()
+        assertEquals(emptyList(), empty.rows)
+        assertEquals(0, empty.round)
     }
 }

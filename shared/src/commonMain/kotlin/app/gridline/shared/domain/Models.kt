@@ -9,6 +9,18 @@ data class Circuit(
     val country: String,
 )
 
+enum class SessionType(val label: String, val shortLabel: String) {
+    FirstPractice("Practice 1", "FP1"),
+    SecondPractice("Practice 2", "FP2"),
+    ThirdPractice("Practice 3", "FP3"),
+    SprintQualifying("Sprint Qualifying", "SQ"),
+    Sprint("Sprint", "Sprint"),
+    Qualifying("Qualifying", "Quali"),
+    Race("Race", "Race"),
+}
+
+data class Session(val type: SessionType, val startUtc: Instant)
+
 data class Race(
     val season: String,
     val round: Int,
@@ -18,6 +30,8 @@ data class Race(
     val startUtc: Instant?,
     /** ISO date (yyyy-MM-dd) of the race day, always present. */
     val date: String,
+    /** All sessions of the weekend that have a known start time, in chronological order. */
+    val sessions: List<Session> = emptyList(),
 )
 
 data class Driver(
@@ -56,6 +70,13 @@ data class RaceResult(
 data class RaceWithResults(
     val race: Race,
     val results: List<RaceResult>,
+)
+
+/** Standings after [round] of [season]; [rows] is ordered by position. */
+data class Standings<T>(
+    val season: String,
+    val round: Int,
+    val rows: List<T>,
 )
 
 data class DriverStanding(

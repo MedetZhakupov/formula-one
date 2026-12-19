@@ -31,7 +31,11 @@ import androidx.compose.ui.unit.dp
 import app.gridline.shared.domain.ConstructorStanding
 import app.gridline.shared.domain.DriverStanding
 import app.gridline.ui.common.EmptyView
+import app.gridline.shared.domain.RevealKeys
+import app.gridline.shared.domain.UserPreferences
+import app.gridline.ui.common.SpoilerCover
 import app.gridline.ui.common.StateContent
+import org.koin.compose.koinInject
 import app.gridline.ui.results.formatPoints
 import app.gridline.ui.theme.teamColor
 
@@ -40,7 +44,10 @@ fun StandingsScreen(
     drivers: DriverStandingsViewModel,
     constructors: ConstructorStandingsViewModel,
     modifier: Modifier = Modifier,
+    prefs: UserPreferences = koinInject(),
 ) {
+    val spoilerSafe by prefs.spoilerSafe.collectAsState()
+    val revealed by prefs.revealed.collectAsState()
     var tab by rememberSaveable { mutableIntStateOf(0) }
     Column(modifier) {
         PrimaryTabRow(selectedTabIndex = tab) {
@@ -49,15 +56,37 @@ fun StandingsScreen(
         }
         if (tab == 0) {
             val state by drivers.state.collectAsState()
-            StateContent(state, drivers::retry, drivers::refresh) { list ->
-                if (list.isEmpty()) EmptyView("No standings yet.") else DriverList(list)
+            StateContent(state, drivers::retry, drivers::refresh) { table ->
+                Guarded(table.season, table.round, table.rows.isEmpty(), spoilerSafe, revealed, prefs) { DriverList(table.rows) }
             }
         } else {
             val state by constructors.state.collectAsState()
-            StateContent(state, constructors::retry, constructors::refresh) { list ->
-                if (list.isEmpty()) EmptyView("No standings yet.") else ConstructorList(list)
+            StateContent(state, constructors::retry, constructors::refresh) { table ->
+                Guarded(table.season, table.round, table.rows.isEmpty(), spoilerSafe, revealed, prefs) { ConstructorList(table.rows) }
             }
         }
+    }
+}
+
+/** Standings reflect the latest race result, so they are covered in spoiler-safe mode until revealed. */
+@Composable
+private fun Guarded(
+    season: String,
+    round: Int,
+    isEmpty: Boolean,
+    spoilerSafe: Boolean,
+    revealed: Set<String>,
+    prefs: UserPreferences,
+    content: @Composable () -> Unit,
+) {
+    val key = RevealKeys.standings(season, round)
+    when {
+        isEmpty -> EmptyView("No standings yet.")
+        spoilerSafe && key !in revealed -> SpoilerCover(
+            "Standings after round $round are hidden because they reveal the latest result.",
+            onReveal = { prefs.reveal(key) },
+        )
+        else -> content()
     }
 }
 

@@ -16,6 +16,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
@@ -28,19 +29,43 @@ import app.gridline.shared.domain.RaceResult
 import app.gridline.shared.domain.RaceWithResults
 import app.gridline.ui.calendar.formatDay
 import app.gridline.ui.common.EmptyView
+import app.gridline.shared.domain.RevealKeys
+import app.gridline.shared.domain.UserPreferences
+import app.gridline.ui.common.SpoilerCover
 import app.gridline.ui.common.StateContent
+import org.koin.compose.koinInject
 import app.gridline.ui.theme.teamColor
 
 @Composable
-fun RaceResultsScreen(viewModel: RaceResultsViewModel, modifier: Modifier = Modifier) {
+fun RaceResultsScreen(
+    viewModel: RaceResultsViewModel,
+    modifier: Modifier = Modifier,
+    prefs: UserPreferences = koinInject(),
+) {
     val state by viewModel.state.collectAsState()
+    val spoilerSafe by prefs.spoilerSafe.collectAsState()
+    val revealed by prefs.revealed.collectAsState()
     StateContent(state, viewModel::retry, viewModel::refresh, modifier) { data ->
-        ResultsList(data)
+        val key = RevealKeys.raceResults(data.race.season, data.race.round)
+        val hidden = spoilerSafe && key !in revealed && data.results.isNotEmpty()
+        ResultsList(
+            data = data,
+            hidden = hidden,
+            canHideAgain = spoilerSafe && key in revealed,
+            onReveal = { prefs.reveal(key) },
+            onHide = { prefs.hide(key) },
+        )
     }
 }
 
 @Composable
-internal fun ResultsList(data: RaceWithResults) {
+internal fun ResultsList(
+    data: RaceWithResults,
+    hidden: Boolean = false,
+    canHideAgain: Boolean = false,
+    onReveal: () -> Unit = {},
+    onHide: () -> Unit = {},
+) {
     LazyColumn(contentPadding = PaddingValues(vertical = 8.dp)) {
         item {
             Column(Modifier.padding(horizontal = 16.dp, vertical = 8.dp)) {
@@ -51,9 +76,19 @@ internal fun ResultsList(data: RaceWithResults) {
                 )
             }
         }
-        if (data.results.isEmpty()) {
+        if (hidden) {
+            item {
+                SpoilerCover(
+                    "The result of this race is hidden so it can't be spoiled.",
+                    onReveal = onReveal,
+                )
+            }
+        } else if (data.results.isEmpty()) {
             item { EmptyView("No results yet. They appear after the race has finished.", Modifier.height(240.dp)) }
         } else {
+            if (canHideAgain) {
+                item { TextButton(onClick = onHide, modifier = Modifier.padding(horizontal = 8.dp)) { Text("Hide results again") } }
+            }
             items(data.results, key = { it.driver.id }) { result ->
                 ResultRow(result)
                 HorizontalDivider()

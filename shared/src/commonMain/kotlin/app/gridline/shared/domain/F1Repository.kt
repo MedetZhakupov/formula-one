@@ -13,9 +13,9 @@ interface F1Repository {
     /** Results of one round. [RaceWithResults.results] is empty if the race has not been run yet. */
     suspend fun raceResults(season: String, round: Int, forceRefresh: Boolean = false): Loaded<RaceWithResults>
 
-    suspend fun driverStandings(season: String = CURRENT_SEASON, forceRefresh: Boolean = false): Loaded<List<DriverStanding>>
+    suspend fun driverStandings(season: String = CURRENT_SEASON, forceRefresh: Boolean = false): Loaded<Standings<DriverStanding>>
 
-    suspend fun constructorStandings(season: String = CURRENT_SEASON, forceRefresh: Boolean = false): Loaded<List<ConstructorStanding>>
+    suspend fun constructorStandings(season: String = CURRENT_SEASON, forceRefresh: Boolean = false): Loaded<Standings<ConstructorStanding>>
 
     companion object {
         const val CURRENT_SEASON = "current"

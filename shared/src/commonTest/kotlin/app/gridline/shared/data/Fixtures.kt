@@ -17,7 +17,7 @@ import kotlin.time.Instant
 object Fixtures {
     val calendar = """
     {"MRData":{"xmlns":"","series":"f1","limit":"100","offset":"0","total":"2","RaceTable":{"season":"2026","Races":[
-      {"season":"2026","round":"2","url":"x","raceName":"Chinese Grand Prix","Circuit":{"circuitId":"shanghai","url":"x","circuitName":"Shanghai International Circuit","Location":{"lat":"31","long":"121","locality":"Shanghai","country":"China"}},"date":"2026-03-15","time":"07:00:00Z"},
+      {"season":"2026","round":"2","url":"x","raceName":"Chinese Grand Prix","Circuit":{"circuitId":"shanghai","url":"x","circuitName":"Shanghai International Circuit","Location":{"lat":"31","long":"121","locality":"Shanghai","country":"China"}},"date":"2026-03-15","time":"07:00:00Z","FirstPractice":{"date":"2026-03-13","time":"03:30:00Z"},"SprintQualifying":{"date":"2026-03-13","time":"07:30:00Z"},"Sprint":{"date":"2026-03-14","time":"03:00:00Z"},"Qualifying":{"date":"2026-03-14","time":"07:00:00Z"}},
       {"season":"2026","round":"1","url":"x","raceName":"Australian Grand Prix","Circuit":{"circuitId":"albert_park","url":"x","circuitName":"Albert Park Grand Prix Circuit","Location":{"lat":"-37","long":"144","locality":"Melbourne","country":"Australia"}},"date":"2026-03-08","time":"04:00:00Z","FirstPractice":{"date":"2026-03-06","time":"01:30:00Z"}}
     ]}}}
     """.trimIndent()

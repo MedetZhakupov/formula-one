@@ -14,6 +14,7 @@ import app.gridline.shared.domain.F1Repository
 import app.gridline.shared.domain.Loaded
 import app.gridline.shared.domain.Race
 import app.gridline.shared.domain.RaceWithResults
+import app.gridline.shared.domain.Standings
 import kotlinx.coroutines.CancellationException
 import kotlin.time.Clock
 import kotlin.time.Duration
@@ -52,10 +53,10 @@ class JolpicaF1Repository(
             fetch = { api.raceResults(season, round) },
         ) { it.toRaceWithResults() ?: throw NoSuchElementException("No race for $season round $round") }
 
-    override suspend fun driverStandings(season: String, forceRefresh: Boolean): Loaded<List<DriverStanding>> =
+    override suspend fun driverStandings(season: String, forceRefresh: Boolean): Loaded<Standings<DriverStanding>> =
         load("drivers/$season", forceRefresh, { ttl.standings }, { api.driverStandings(season) }) { it.toDriverStandings() }
 
-    override suspend fun constructorStandings(season: String, forceRefresh: Boolean): Loaded<List<ConstructorStanding>> =
+    override suspend fun constructorStandings(season: String, forceRefresh: Boolean): Loaded<Standings<ConstructorStanding>> =
         load("constructors/$season", forceRefresh, { ttl.standings }, { api.constructorStandings(season) }) { it.toConstructorStandings() }
 
     private suspend fun <T> load(

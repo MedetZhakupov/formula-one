@@ -8,16 +8,35 @@ import app.gridline.shared.domain.DriverStanding
 import app.gridline.shared.domain.Race
 import app.gridline.shared.domain.RaceResult
 import app.gridline.shared.domain.RaceWithResults
+import app.gridline.shared.domain.Session
+import app.gridline.shared.domain.SessionType
+import app.gridline.shared.domain.Standings
 import kotlin.time.Instant
 
-internal fun RaceDto.toDomain(): Race = Race(
-    season = season,
-    round = round.toInt(),
-    name = raceName,
-    circuit = Circuit(circuit.circuitId, circuit.circuitName, circuit.location.locality, circuit.location.country),
-    startUtc = parseStart(date, time),
-    date = date,
-)
+internal fun RaceDto.toDomain(): Race {
+    val raceStart = parseStart(date, time)
+    val sessions = listOfNotNull(
+        firstPractice.toSession(SessionType.FirstPractice),
+        secondPractice.toSession(SessionType.SecondPractice),
+        thirdPractice.toSession(SessionType.ThirdPractice),
+        (sprintQualifying ?: sprintShootout).toSession(SessionType.SprintQualifying),
+        sprint.toSession(SessionType.Sprint),
+        qualifying.toSession(SessionType.Qualifying),
+        raceStart?.let { Session(SessionType.Race, it) },
+    ).sortedBy { it.startUtc }
+    return Race(
+        season = season,
+        round = round.toInt(),
+        name = raceName,
+        circuit = Circuit(circuit.circuitId, circuit.circuitName, circuit.location.locality, circuit.location.country),
+        startUtc = raceStart,
+        date = date,
+        sessions = sessions,
+    )
+}
+
+private fun SessionTimeDto?.toSession(type: SessionType): Session? =
+    this?.let { parseStart(it.date, it.time) }?.let { Session(type, it) }
 
 /** Jolpica gives date and time separately; time is optional and ends in "Z". */
 internal fun parseStart(date: String, time: String?): Instant? {
@@ -63,7 +82,20 @@ internal fun JolpicaResponse.toRaceWithResults(): RaceWithResults? {
     )
 }
 
-internal fun JolpicaResponse.toDriverStandings(): List<DriverStanding> =
+internal fun JolpicaResponse.toDriverStandings(): Standings<DriverStanding> =
+    Standings(standingsSeason(), standingsRound(), driverStandingRows())
+
+internal fun JolpicaResponse.toConstructorStandings(): Standings<ConstructorStanding> =
+    Standings(standingsSeason(), standingsRound(), constructorStandingRows())
+
+private fun JolpicaResponse.standingsSeason(): String =
+    data.standingsTable?.standingsLists?.firstOrNull()?.season ?: data.standingsTable?.season.orEmpty()
+
+/** 0 when there are no standings yet (e.g. before the first race of a season). */
+private fun JolpicaResponse.standingsRound(): Int =
+    data.standingsTable?.standingsLists?.firstOrNull()?.round?.toIntOrNull() ?: 0
+
+private fun JolpicaResponse.driverStandingRows(): List<DriverStanding> =
     data.standingsTable?.standingsLists?.firstOrNull()?.driverStandings.orEmpty().map {
         DriverStanding(
             position = it.position?.toIntOrNull() ?: it.positionText.toIntOrNull() ?: 0,
@@ -74,7 +106,7 @@ internal fun JolpicaResponse.toDriverStandings(): List<DriverStanding> =
         )
     }.sortedBy { it.position }
 
-internal fun JolpicaResponse.toConstructorStandings(): List<ConstructorStanding> =
+private fun JolpicaResponse.constructorStandingRows(): List<ConstructorStanding> =
     data.standingsTable?.standingsLists?.firstOrNull()?.constructorStandings.orEmpty().map {
         ConstructorStanding(
             position = it.position?.toIntOrNull() ?: it.positionText.toIntOrNull() ?: 0,

@@ -29,7 +29,18 @@ data class RaceDto(
     val date: String,
     val time: String? = null,
     @SerialName("Results") val results: List<ResultDto> = emptyList(),
+    @SerialName("FirstPractice") val firstPractice: SessionTimeDto? = null,
+    @SerialName("SecondPractice") val secondPractice: SessionTimeDto? = null,
+    @SerialName("ThirdPractice") val thirdPractice: SessionTimeDto? = null,
+    @SerialName("Qualifying") val qualifying: SessionTimeDto? = null,
+    @SerialName("Sprint") val sprint: SessionTimeDto? = null,
+    @SerialName("SprintQualifying") val sprintQualifying: SessionTimeDto? = null,
+    /** Name used for sprint qualifying in the 2023 season. */
+    @SerialName("SprintShootout") val sprintShootout: SessionTimeDto? = null,
 )
+
+@Serializable
+data class SessionTimeDto(val date: String, val time: String? = null)
 
 @Serializable
 data class CircuitDto(

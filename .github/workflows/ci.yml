@@ -25,6 +25,8 @@ jobs:
           yes | "$SDKMANAGER" --licenses > /dev/null || true
           "$SDKMANAGER" "platforms;android-37.2"
       - uses: gradle/actions/setup-gradle@v4
+      - name: Native libs for headless Compose UI tests (Skiko needs libGL)
+        run: sudo apt-get update && sudo apt-get install -y libgl1
       - name: Unit tests (shared data/mapping + UI logic; Android host and JVM)
         run: ./gradlew :shared:testAndroidHostTest :shared:desktopTest :composeApp:testAndroidHostTest :composeApp:desktopTest --console=plain
       - name: Assemble debug APK
