@@ -1,14 +1,19 @@
 package app.gridline.ui
 
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.NavigationBar
 import androidx.compose.material3.NavigationBarItem
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.navigation.NavDestination.Companion.hasRoute
 import androidx.navigation.NavGraph.Companion.findStartDestination
@@ -45,6 +50,8 @@ fun App() {
         val onCalendar = destination?.hasRoute<CalendarRoute>() == true
         val onStandings = destination?.hasRoute<StandingsRoute>() == true
         val onResults = destination?.hasRoute<ResultsRoute>() == true
+        var showAbout by remember { mutableStateOf(false) }
+        if (showAbout) AboutDialog(onDismiss = { showAbout = false })
 
         Scaffold(
             topBar = {
@@ -58,9 +65,10 @@ fun App() {
                             },
                         )
                     },
+                    actions = { TextButton(onClick = { showAbout = true }) { Text("About") } },
                     navigationIcon = {
                         if (onResults) {
-                            androidx.compose.material3.TextButton(onClick = { nav.popBackStack() }) { Text("‹ Back") }
+                            TextButton(onClick = { nav.popBackStack() }) { Text("‹ Back") }
                         }
                     },
                 )
@@ -109,4 +117,21 @@ private fun androidx.navigation.NavController.navigateTopLevel(route: Any) {
         launchSingleTop = true
         restoreState = true
     }
+}
+
+@Composable
+private fun AboutDialog(onDismiss: () -> Unit) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        confirmButton = { TextButton(onClick = onDismiss) { Text("Close") } },
+        title = { Text("About Gridline") },
+        text = {
+            Text(
+                "Gridline is an unofficial, free and ad-free fan app. It is not associated with " +
+                    "Formula 1, the FIA, Formula One Management or any team.\n\n" +
+                    "Race data comes from Jolpica-F1 (jolpi.ca) and is licensed under CC BY-NC-SA 4.0. " +
+                    "It is provided as is, without any guarantee of accuracy or availability.",
+            )
+        },
+    )
 }

@@ -37,4 +37,6 @@ iOS (macOS only): `brew install xcodegen && cd iosApp && xcodegen generate && op
 
 Requires JDK 17 and the Android SDK (compileSdk 37.2).
 
+User pain-point research on the official app and the roadmap derived from it: [docs/MARKET_RESEARCH.md](docs/MARKET_RESEARCH.md).
+
 See [docs/DATA_SOURCES.md](docs/DATA_SOURCES.md) for API verification, limits, licensing and the live-timing feasibility note.
