@@ -6,7 +6,9 @@ Unofficial; not affiliated with Formula 1, the FIA or FOM. No F1 logos, images o
 
 **Status:** free, ad-free, non-commercial (the data sources are CC BY-NC-SA; see `docs/DATA_SOURCES.md` before adding anything paid). "Gridline" is a neutral working name chosen to avoid F1 trademarks; it has not been checked for conflicts in the app stores.
 
-Screenshots: Android emulator (earlier build):  [calendar](docs/screenshots/android-calendar.png), [results](docs/screenshots/android-race-results.png), [standings](docs/screenshots/android-standings.png), [error state](docs/screenshots/android-error-state.png). Desktop renders from UI tests (fixture data): [next up + schedule](docs/screenshots/desktop-render-next-up-and-schedule.png), [spoiler cover](docs/screenshots/desktop-render-spoiler-cover.png).
+Redesign (design system, both themes, before/after): see [docs/DESIGN.md](docs/DESIGN.md) and [docs/screenshots/redesign](docs/screenshots/redesign).
+
+Screenshots: Android emulator (earlier build, pre-redesign):  [calendar](docs/screenshots/android-calendar.png), [results](docs/screenshots/android-race-results.png), [standings](docs/screenshots/android-standings.png), [error state](docs/screenshots/android-error-state.png). Desktop renders from UI tests (fixture data): [next up + schedule](docs/screenshots/desktop-render-next-up-and-schedule.png), [spoiler cover](docs/screenshots/desktop-render-spoiler-cover.png).
 
 ## Layout
 
@@ -34,6 +36,8 @@ Screenshots: Android emulator (earlier build):  [calendar](docs/screenshots/andr
 ```
 
 iOS (macOS only): `brew install xcodegen && cd iosApp && xcodegen generate && open iosApp.xcodeproj`.
+
+Desktop UI tests need `libgl1` on Linux (Skiko). Screens are rendered to `composeApp/build/ui-screenshots` by `ScreenshotsTest`.
 
 Requires JDK 17 and the Android SDK (compileSdk 37.2).
 

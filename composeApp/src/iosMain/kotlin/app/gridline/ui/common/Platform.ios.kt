@@ -9,3 +9,4 @@ actual fun systemUses24HourClock(): Boolean {
     val format = NSDateFormatter.dateFormatFromTemplate("j", options = 0u, locale = NSLocale.currentLocale) ?: return true
     return !format.contains("a")
 }
+actual val currentPlatform: UiPlatform = UiPlatform.Ios
