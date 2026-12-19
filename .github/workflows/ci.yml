@@ -19,7 +19,11 @@ jobs:
         with:
           distribution: temurin
           java-version: 17
-      - uses: android-actions/setup-android@v3
+      - name: Accept Android SDK licences and install the compile platform
+        run: |
+          SDKMANAGER="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$SDKMANAGER" --licenses > /dev/null || true
+          "$SDKMANAGER" "platforms;android-37.2"
       - uses: gradle/actions/setup-gradle@v4
       - name: Unit tests (shared data/mapping + UI logic; Android host and JVM)
         run: ./gradlew :shared:testAndroidHostTest :shared:desktopTest :composeApp:testAndroidHostTest :composeApp:desktopTest --console=plain
