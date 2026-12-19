@@ -1,8 +1,10 @@
-# Formula One
+# Gridline
 
 An ad-free Formula 1 companion app built with Kotlin Multiplatform and Compose Multiplatform (Android + iOS).
 Foundation slice: season calendar (next race highlighted), race results, driver and constructor standings, from [Jolpica-F1](https://github.com/jolpica/jolpica-f1).
 Unofficial; not affiliated with Formula 1, the FIA or FOM. No F1 logos, images or branding are used.
+
+**Status:** free, ad-free, non-commercial (the data sources are CC BY-NC-SA; see `docs/DATA_SOURCES.md` before adding anything paid). "Gridline" is a neutral working name chosen to avoid F1 trademarks; it has not been checked for conflicts in the app stores.
 
 Screenshots (Android emulator): [calendar](docs/screenshots/android-calendar.png), [results](docs/screenshots/android-race-results.png), [standings](docs/screenshots/android-standings.png), [error state](docs/screenshots/android-error-state.png).
 

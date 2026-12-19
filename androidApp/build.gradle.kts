@@ -5,11 +5,11 @@ plugins {
 }
 
 android {
-    namespace = "app.formulaone"
+    namespace = "app.gridline"
     compileSdk { version = release(37) { minorApiLevel = 2 } }
 
     defaultConfig {
-        applicationId = "app.formulaone"
+        applicationId = "app.gridline"
         minSdk = 26
         targetSdk = 36
         versionCode = 1

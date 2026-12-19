@@ -8,7 +8,7 @@ Anything not listed as "verified" below is taken from the provider's own docs an
 | | |
 |---|---|
 | Base URL | `https://api.jolpi.ca/ergast/f1/` (Ergast-compatible) |
-| Auth | None. A **custom `User-Agent` is required** by the docs; the app sends `FormulaOneApp/0.1.0 (+repo url)`. |
+| Auth | None. A **custom `User-Agent` is required** by the docs; the app sends `GridlineApp/0.1.0 (+repo url)`. |
 | Verified endpoints | `{season}.json` (calendar, 24 rounds, with session times), `{season}/{round}/results.json`, `{season}/driverstandings.json`, `{season}/constructorstandings.json`; `season` may be `current`. All returned 200 with `cache-control: max-age=600`, served via Cloudflare. |
 | Data freshness | `current` = 2026, all 23 rounds complete, final standings present. |
 | Rate limits (docs: `docs/rate_limits.md`) | Unauthenticated: **4 req/s burst, 500 req/hour sustained**, `429` + `Retry-After` when exceeded. Docs say limits **will decrease** when token access / a new non-Ergast API ships. |
@@ -37,7 +37,7 @@ Anything not listed as "verified" below is taken from the provider's own docs an
 ## 3. F1 live timing SignalR feed (not used; not recommended)
 
 * `livetiming.formula1.com/signalr/negotiate` returned **HTTP 403** from this VM (unauthenticated). FastF1 and others wrap it, but it is undocumented and unofficial, the protocol/auth has changed before, and it carries no usage licence.
-* The data belongs to Formula One Management; redistributing it in a published app carries the highest legal and breakage risk of the three options. **Do not build on it** for a store app. It is acceptable only for personal experiments.
+* The data belongs to Gridline Management; redistributing it in a published app carries the highest legal and breakage risk of the three options. **Do not build on it** for a store app. It is acceptable only for personal experiments.
 * I could not verify whether the 403 is IP-based, header-based or a permanent lock-down.
 
 ## Recommendation: thin backend/cache?

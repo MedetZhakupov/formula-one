@@ -8,7 +8,7 @@ plugins {
 
 kotlin {
     androidLibrary {
-        namespace = "app.formulaone.ui"
+        namespace = "app.gridline.ui"
         compileSdk { version = release(37) { minorApiLevel = 2 } }
         minSdk = 26
         withHostTest { }
@@ -47,6 +47,6 @@ kotlin {
 
 compose.desktop {
     application {
-        mainClass = "app.formulaone.ui.MainKt"
+        mainClass = "app.gridline.ui.MainKt"
     }
 }

@@ -6,7 +6,7 @@ plugins {
 
 kotlin {
     androidLibrary {
-        namespace = "app.formulaone.shared"
+        namespace = "app.gridline.shared"
         compileSdk { version = release(37) { minorApiLevel = 2 } }
         minSdk = 26
         withHostTest { }
