@@ -73,3 +73,28 @@ fun countdownTo(start: Instant, now: Instant): String {
 
 fun countdownLabel(race: Race, now: Instant): String =
     race.startUtc?.let { countdownTo(it, now) } ?: "date ${formatDay(race.date)}"
+
+/** Time left until a session starts, split for the countdown tiles. */
+data class CountdownParts(val days: Int, val hours: Int, val minutes: Int, val seconds: Int)
+
+/** Null once [start] has passed. */
+fun countdownParts(start: Instant, now: Instant): CountdownParts? {
+    val remaining = start - now
+    if (remaining <= Duration.ZERO) return null
+    return remaining.toComponents { days, hours, minutes, seconds, _ ->
+        CountdownParts(days.toInt(), hours, minutes, seconds)
+    }
+}
+
+/** Day of month and short month of a race date as published ("8", "Mar"), for the calendar date tile. */
+fun dayAndMonth(date: String): Pair<String, String>? {
+    val d = runCatching { LocalDate.parse(date) }.getOrNull() ?: return null
+    return d.day.toString() to MONTHS[d.month.ordinal]
+}
+
+/** "Sun" style weekday plus local clock time of a session, for the weekend timeline. */
+fun formatSessionTime(start: Instant, use24h: Boolean, zone: TimeZone = TimeZone.currentSystemDefault()): Pair<String, String> {
+    val full = formatLocal(start, use24h, zone) // "Sun 8 Mar, 15:00"
+    val (day, clock) = full.split(", ", limit = 2).let { it[0] to it.getOrElse(1) { "" } }
+    return day to clock
+}

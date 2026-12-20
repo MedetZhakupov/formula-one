@@ -8,3 +8,4 @@ actual fun systemUses24HourClock(): Boolean {
     val context = KoinPlatformTools.defaultContext().getOrNull()?.getOrNull<Context>() ?: return true
     return DateFormat.is24HourFormat(context)
 }
+actual val currentPlatform: UiPlatform = UiPlatform.Android

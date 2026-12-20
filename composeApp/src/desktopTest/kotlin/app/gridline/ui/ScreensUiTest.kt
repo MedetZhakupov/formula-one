@@ -53,8 +53,7 @@ class ScreensUiTest {
     fun calendarShowsNextUpCardAndWeekendSchedule() = runComposeUiTest {
         setContent { GridlineTheme { CalendarList(listOf(race), onRaceClick = {}) } }
         onNodeWithText("NEXT UP", substring = true).assertIsDisplayed()
-        onNodeWithText("THIS WEEKEND'S SCHEDULE").assertIsDisplayed()
-        saveScreenshot("calendar-next-up")
+        onNodeWithText("THIS WEEKEND").assertIsDisplayed()
         // "Practice 1" is the next unfinished session, shown in the highlight card and in the weekend list.
         assertTrue(onAllNodesWithTextCount("Practice 1") >= 2)
     }
@@ -74,7 +73,6 @@ class ScreensUiTest {
         var revealed = false
         setContent { GridlineTheme { ResultsList(withResults, hidden = !revealed, onReveal = { revealed = true }) } }
         onNodeWithText("Show results").assertIsDisplayed()
-        saveScreenshot("results-spoiler-cover")
         assertTrue(onAllNodes(androidx.compose.ui.test.hasText("Ada Lovelace")).fetchSemanticsNodes().isEmpty())
         onNodeWithText("Show results").performClick()
         assertTrue(revealed)
@@ -84,6 +82,67 @@ class ScreensUiTest {
     fun visibleResultsShowDrivers() = runComposeUiTest {
         setContent { GridlineTheme { ResultsList(withResults, hidden = false, canHideAgain = true) } }
         onNodeWithText("Ada Lovelace").assertIsDisplayed()
-        onNodeWithText("Hide results again").assertIsDisplayed()
+        onNodeWithText("Hide results").assertIsDisplayed()
+    }
+}
+
+/** Behaviour of the redesigned components, using the fixture data. */
+@OptIn(ExperimentalTestApi::class)
+class ComponentsUiTest {
+    @Test
+    fun segmentedTabsReportTheTappedSegment() = runComposeUiTest {
+        var selected = 0
+        setContent {
+            GridlineTheme {
+                app.gridline.ui.components.SegmentedTabs(listOf("Drivers", "Constructors"), selected, { selected = it })
+            }
+        }
+        onNodeWithText("Constructors").performClick()
+        assertTrue(selected == 1)
+    }
+
+    @Test
+    fun errorViewOffersRetry() = runComposeUiTest {
+        var retried = false
+        setContent { GridlineTheme { app.gridline.ui.common.ErrorView("Offline", onRetry = { retried = true }) } }
+        onNodeWithText("Something went wrong").assertIsDisplayed()
+        onNodeWithText("Try again").performClick()
+        assertTrue(retried)
+    }
+
+    @Test
+    fun resultsShowPodiumDeltaAndFastestLap() = runComposeUiTest {
+        setContent { GridlineTheme { ResultsList(app.gridline.ui.preview.SampleData.raceWithResults) } }
+        onNodeWithText("CLASSIFICATION").assertIsDisplayed()
+        // Max Verhoek started 3rd and won: gained two places.
+        assertTrue(onAllNodes(androidx.compose.ui.test.hasContentDescription("gained 2 places")).fetchSemanticsNodes().isNotEmpty())
+        assertTrue(onAllNodes(androidx.compose.ui.test.hasContentDescription("lost 1 places")).fetchSemanticsNodes().isNotEmpty())
+    }
+
+    @Test
+    fun hiddenResultsShowNoPodium() = runComposeUiTest {
+        setContent { GridlineTheme { ResultsList(app.gridline.ui.preview.SampleData.raceWithResults, hidden = true) } }
+        assertTrue(onAllNodes(androidx.compose.ui.test.hasText("Verhoek", substring = true)).fetchSemanticsNodes().isEmpty())
+        assertTrue(onAllNodes(androidx.compose.ui.test.hasText("CLASSIFICATION")).fetchSemanticsNodes().isEmpty())
+    }
+
+    @Test
+    fun driverStandingsListLeaderAndWins() = runComposeUiTest {
+        setContent { GridlineTheme { app.gridline.ui.standings.DriverList(app.gridline.ui.preview.SampleData.driverStandings) } }
+        onNodeWithText("Max Verhoek").assertIsDisplayed()
+        onNodeWithText("3 wins").assertIsDisplayed()
+    }
+
+    @Test
+    fun calendarFilterSwitchesBetweenUpcomingAndCompleted() = androidx.compose.ui.test.runDesktopComposeUiTest(800, 3200) {
+        val data = app.gridline.ui.preview.SampleData
+        setContent {
+            GridlineTheme { CalendarList(data.races, onRaceClick = {}, nowOverride = data.now) }
+        }
+        // Round 1 and 2 are finished at the pinned clock, so they only appear under "Completed".
+        assertTrue(onAllNodes(androidx.compose.ui.test.hasText("Bahrain Grand Prix")).fetchSemanticsNodes().isEmpty())
+        onNodeWithText("Completed").performClick()
+        waitForIdle()
+        onNodeWithText("Bahrain Grand Prix").assertIsDisplayed()
     }
 }

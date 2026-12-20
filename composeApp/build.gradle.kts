@@ -12,6 +12,7 @@ kotlin {
         compileSdk { version = release(37) { minorApiLevel = 2 } }
         minSdk = 26
         withHostTest { }
+        androidResources { enable = true }
     }
     jvm("desktop")
 
@@ -27,6 +28,8 @@ kotlin {
             api(project(":shared"))
             implementation(compose.runtime)
             implementation(compose.foundation)
+            implementation(compose.components.resources)
+            implementation(libs.compose.ui.tooling.preview)
             implementation(libs.compose.material3)
             implementation(libs.androidx.navigation.compose)
             implementation(libs.androidx.lifecycle.viewmodel.compose)
@@ -48,6 +51,11 @@ kotlin {
             implementation(libs.kotlinx.coroutines.test)
         }
     }
+}
+
+compose.resources {
+    packageOfResClass = "app.gridline.ui.resources"
+    generateResClass = always
 }
 
 compose.desktop {
